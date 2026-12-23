@@ -1,150 +1,365 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Datos Bancarios</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
-
-body{
-    background:linear-gradient(135deg,#f3f4f6,#dfe9f3);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
-}
-
-.card{
-    background:#fff;
-    width:380px;
-    padding:35px;
-    border-radius:18px;
-    box-shadow:0 15px 40px rgba(0,0,0,.15);
-    text-align:center;
-}
-
-h2{
-    color:#0055A4;
-    margin-bottom:20px;
-}
-
-.datos{
-    text-align:left;
-    background:#f8f9fa;
-    padding:18px;
-    border-radius:12px;
-    margin-bottom:25px;
-    line-height:1.8;
-    font-size:16px;
-}
-
-.datos strong{
-    color:#0055A4;
-}
-
-button{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    background:#0055A4;
-    color:white;
-    font-size:17px;
-    cursor:pointer;
-    transition:.3s;
-}
-
-button:hover{
-    background:#003d75;
-    transform:translateY(-2px);
-}
-
-button:active{
-    transform:scale(.98);
-}
-
-#mensaje{
-    margin-top:18px;
-    color:#28a745;
-    font-weight:bold;
-    display:none;
-}
-
-.footer{
-    margin-top:25px;
-    font-size:13px;
-    color:#777;
-}
-.logo{
-    width:320px;
-    height:auto;
-    margin-bottom:20px;
-}
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regalo Tota · Un regalo entre estrellas</title>
+  <meta name="description" content="Dos gatitos, un rincón mágico entre ramas y estrellas, y un regalo hecho con mucho cariño. Descubre la ilustración y descarga las tres imágenes originales en alta calidad.">
+  <meta name="theme-color" content="#f7f1de">
+  <meta property="og:title" content="Regalo Tota · Un regalo entre estrellas">
+  <meta property="og:description" content="Dos gatitos, un rincón mágico y un regalo hecho con mucho cariño. Descarga las tres ilustraciones originales en alta calidad.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232e6f79'/%3E%3Cg fill='%23fbf3dc'%3E%3Cpath d='M12 12.4c-2.1 0-4.4 1.7-4.4 3.6 0 1.2.9 1.9 2 1.9.8 0 1.5-.4 2.4-.4s1.6.4 2.4.4c1.1 0 2-.7 2-1.9 0-1.9-2.3-3.6-4.4-3.6Z'/%3E%3Cellipse cx='7' cy='11.2' rx='1.6' ry='2.1' transform='rotate(-24 7 11.2)'/%3E%3Cellipse cx='10.1' cy='7.6' rx='1.6' ry='2.2' transform='rotate(-8 10.1 7.6)'/%3E%3Cellipse cx='13.9' cy='7.6' rx='1.6' ry='2.2' transform='rotate(8 13.9 7.6)'/%3E%3Cellipse cx='17' cy='11.2' rx='1.6' ry='2.1' transform='rotate(24 17 11.2)'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-
 <body>
 
-<div class="card">
+  <!-- Iconos SVG reutilizables -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 1.8c.7 5.5 4.7 9.5 10.2 10.2-5.5.7-9.5 4.7-10.2 10.2C11.3 16.7 7.3 12.7 1.8 12 7.3 11.3 11.3 7.3 12 1.8Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v12m0 0 4.6-4.6M12 15l-4.6-4.6M4.5 16.5v2.2a2.3 2.3 0 0 0 2.3 2.3h10.4a2.3 2.3 0 0 0 2.3-2.3v-2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.3S4.7 15.9 2.8 11.4C1.4 8.1 3.4 4.7 6.8 4.7c2 0 3.6 1 5.2 2.9 1.6-1.9 3.2-2.9 5.2-2.9 3.4 0 5.4 3.4 4 6.7-1.9 4.5-9.2 8.9-9.2 8.9Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24">
+      <path d="M12 12.6c-2.7 0-5.7 2.1-5.7 4.5 0 1.5 1.1 2.4 2.5 2.4 1 0 1.9-.5 3.2-.5s2.2.5 3.2.5c1.4 0 2.5-.9 2.5-2.4 0-2.4-3-4.5-5.7-4.5Z" fill="currentColor"/>
+      <ellipse cx="5.3" cy="11.2" rx="2" ry="2.6" transform="rotate(-24 5.3 11.2)" fill="currentColor"/>
+      <ellipse cx="9.2" cy="6.7" rx="2" ry="2.7" transform="rotate(-8 9.2 6.7)" fill="currentColor"/>
+      <ellipse cx="14.8" cy="6.7" rx="2" ry="2.7" transform="rotate(8 14.8 6.7)" fill="currentColor"/>
+      <ellipse cx="18.7" cy="11.2" rx="2" ry="2.6" transform="rotate(24 18.7 11.2)" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4.5 12h15m0 0-5.5-5.5M19.5 12 14 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4.5v15m0 0 5.5-5.5M12 19.5 6.5 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M8.5 3.5h-3a2 2 0 0 0-2 2v3m18 0v-3a2 2 0 0 0-2-2h-3m0 17h3a2 2 0 0 0 2-2v-3m-18 0v3a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.5 4.8 4.8L19.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
 
-<img src="WhatsApp Image 2026-07-03 at 11.18.25.jpeg" alt="Logo" class="logo" m>
-<h2> 🏦 Datos Bancarios</h2>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
 
-<div class="datos">
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio" aria-label="Regalo Tota, volver al inicio">
+        <span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#i-paw"/></svg></span>
+        <span class="brand__name">Regalo <em>Tota</em></span>
+      </a>
 
-Inversiones Gaymer y Senkyr SpA<br>
-77.309.259-1<br>
-Banco Santander<br>
-Cuenta Corriente<br>
-0008206498-2
-</div>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#inicio">El regalo</a>
+        <a href="#protagonistas">Los gatitos</a>
+        <a href="#descargas">Descargas</a>
+      </nav>
 
-<button onclick="copiar()">
-📋 Copiar Datos Bancarios
-</button>
+      <a class="btn btn--primary btn--small header__cta" href="#descargas">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        <span>Descargar</span>
+      </a>
+    </div>
+  </header>
 
-<div id="mensaje">
-✅ Datos copiados correctamente.
-</div>
+  <main>
+    <!-- ===================== PORTADA ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="container hero__inner">
 
-<div class="footer">
-Escanea este código para copiar rápidamente los datos de transferencia.
-</div>
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--pill reveal">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            Un regalito hecho con cariño
+          </p>
 
-</div>
+          <h1 class="hero__title reveal" id="heroTitle" style="--delay:.06s">
+            Regalo <span class="hero__name">Tota</span>,<br>
+            con todo mi <em>cariño.</em>
+          </h1>
 
-<script>
+          <p class="hero__lead reveal" style="--delay:.12s">
+            Dos gatitos encontraron un rincón mágico entre ramas, hojas y estrellas…
+            y quisieron quedarse contigo. Te dejo aquí su ilustración y sus tres
+            versiones en alta calidad para que las guardes para siempre.
+          </p>
 
-function copiar(){
+          <div class="hero__actions reveal" style="--delay:.18s">
+            <a class="btn btn--primary" href="#descargas">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Descargar las imágenes
+            </a>
+            <a class="btn btn--ghost" href="#protagonistas">
+              Conocer a los gatitos
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
+          </div>
 
-const texto=`Inversiones Gaymer y Senkyr SpA
-RUT: 77.309.259-1
-Banco: Santander
-Cuenta Corriente
-0008206498-2`;
+          <ul class="hero__meta reveal" style="--delay:.24s" aria-label="Detalles de las ilustraciones">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> 3 ilustraciones</li>
+            <li>2000 × 2000 px</li>
+            <li>PNG original</li>
+          </ul>
+        </div>
 
-navigator.clipboard.writeText(texto);
+        <div class="hero__stage reveal" id="heroStage" style="--delay:.14s">
+          <div class="hero__blob" aria-hidden="true"></div>
+          <div class="hero__ring" aria-hidden="true"></div>
 
-const mensaje=document.getElementById("mensaje");
+          <img class="hero__peek hero__peek--gato" src="assets/gato-dorado.png" alt="" aria-hidden="true" width="2000" height="2000">
+          <img class="hero__peek hero__peek--gata" src="assets/gatita-blanca.png" alt="" aria-hidden="true" width="2000" height="2000">
 
-mensaje.style.display="block";
+          <svg class="star star--1" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <svg class="star star--2" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <svg class="star star--3" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <svg class="star star--4" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <svg class="star star--5" aria-hidden="true"><use href="#i-sparkle"/></svg>
 
-setTimeout(()=>{
-mensaje.style.display="none";
-},2500);
+          <figure class="hero__frame">
+            <button class="hero__art" type="button" data-lightbox="full" aria-label="Ver la ilustración completa en grande">
+              <img src="assets/ilustracion-completa.png"
+                   alt="Ilustración de un gato dorado y una gatita blanca abrazados dentro de un marco de ramas con hojas verdes y estrellas, sobre un fondo de cuadrícula crema."
+                   width="2000" height="2000" fetchpriority="high" decoding="async">
+              <span class="hero__zoom" aria-hidden="true">
+                <svg class="icon"><use href="#i-expand"/></svg>
+                Ver en grande
+              </span>
+            </button>
+            <figcaption class="hero__caption">
+              <span class="hero__caption-title"><span aria-hidden="true">✦</span> Un rincón entre estrellas <span aria-hidden="true">✦</span></span>
+              <span class="hero__caption-sub">Ilustración original · 2000 × 2000 px</span>
+            </figcaption>
+          </figure>
+        </div>
 
-}
+      </div>
+    </section>
 
-</script>
+    <!-- ===================== PROTAGONISTAS ===================== -->
+    <section class="pets" id="protagonistas" aria-labelledby="petsTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow eyebrow--center">
+            <svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>
+            Los protagonistas
+          </p>
+          <h2 class="section-title" id="petsTitle">Dos pequeños con <em>mucha magia</em></h2>
+          <p class="section-lead">Uno es puro sol; la otra, pura luna. Juntos forman el corazón de este regalo.</p>
+        </header>
 
+        <div class="pets__grid">
+
+          <article class="pet-card pet-card--sun reveal">
+            <span class="pet-card__watermark" aria-hidden="true"><svg class="icon"><use href="#i-paw"/></svg></span>
+            <span class="pet-card__spark pet-card__spark--a" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+            <span class="pet-card__spark pet-card__spark--b" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+
+            <button class="pet-card__art" type="button" data-lightbox="gato" aria-label="Ampliar la ilustración del gato dorado">
+              <img src="assets/gato-dorado.png" alt="" width="2000" height="2000" loading="lazy" decoding="async">
+              <span class="pet-card__hint" aria-hidden="true">
+                <svg class="icon"><use href="#i-expand"/></svg> Ampliar
+              </span>
+            </button>
+
+            <div class="pet-card__body">
+              <span class="chip chip--sun">Pelaje de sol</span>
+              <h3>El gato dorado</h3>
+              <p>Con su pelo color miel y esa cola enorme que parece un rayo de sol, este gatito tranquilote es pura ternura. Donde él se acomoda, todo se vuelve calentito.</p>
+              <ul class="traits" aria-label="Características">
+                <li>Dormilón</li>
+                <li>Mimoso</li>
+                <li>Cola de sol</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pet-card pet-card--moon reveal" style="--delay:.1s">
+            <span class="pet-card__watermark" aria-hidden="true"><svg class="icon"><use href="#i-paw"/></svg></span>
+            <span class="pet-card__spark pet-card__spark--a" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+            <span class="pet-card__spark pet-card__spark--b" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+
+            <button class="pet-card__art pet-card__art--gata" type="button" data-lightbox="gata" aria-label="Ampliar la ilustración de la gatita blanca">
+              <img src="assets/gatita-blanca.png" alt="" width="2000" height="2000" loading="lazy" decoding="async">
+              <span class="pet-card__hint" aria-hidden="true">
+                <svg class="icon"><use href="#i-expand"/></svg> Ampliar
+              </span>
+            </button>
+
+            <div class="pet-card__body">
+              <span class="chip chip--moon">Mirada de luna</span>
+              <h3>La gatita blanca</h3>
+              <p>Curiosa, tierna y con estrellas en los ojos. Le encanta observar el mundo desde su rincón mágico, muy atenta, antes de dar su siguiente saltito.</p>
+              <ul class="traits" aria-label="Características">
+                <li>Curiosa</li>
+                <li>Tierna</li>
+                <li>Mirada de estrellas</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DESCARGAS ===================== -->
+    <section class="downloads" id="descargas" aria-labelledby="downloadsTitle">
+      <svg class="downloads__star downloads__star--1" aria-hidden="true"><use href="#i-sparkle"/></svg>
+      <svg class="downloads__star downloads__star--2" aria-hidden="true"><use href="#i-sparkle"/></svg>
+      <svg class="downloads__star downloads__star--3" aria-hidden="true"><use href="#i-sparkle"/></svg>
+      <svg class="downloads__star downloads__star--4" aria-hidden="true"><use href="#i-sparkle"/></svg>
+      <svg class="downloads__paw" aria-hidden="true"><use href="#i-paw"/></svg>
+
+      <div class="container">
+        <header class="section-head section-head--light reveal">
+          <p class="eyebrow eyebrow--center eyebrow--light">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Para llevarte a casa
+          </p>
+          <h2 class="section-title" id="downloadsTitle">Llévate la magia en <em>alta calidad</em></h2>
+          <p class="section-lead">Las tres ilustraciones originales, cada una por separado. Un clic y son tuyas, con toda su calidad y sin compresión.</p>
+        </header>
+
+        <div class="downloads__grid">
+
+          <article class="dl-card reveal">
+            <button class="dl-card__preview dl-card__preview--full" type="button" data-lightbox="full" aria-label="Ampliar la ilustración completa">
+              <img src="assets/ilustracion-completa.png" alt="" width="2000" height="2000" loading="lazy" decoding="async">
+              <span class="dl-card__zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+            </button>
+            <div class="dl-card__body">
+              <div class="dl-card__top">
+                <span class="chip chip--format">PNG</span>
+                <span class="dl-card__size">4,43 MB</span>
+              </div>
+              <h3>La ilustración completa</h3>
+              <p>La escena entera: los dos gatitos, el marco de ramas, las hojas y las estrellas.</p>
+              <ul class="dl-card__specs">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 2000 × 2000 px</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Fondo incluido</li>
+              </ul>
+              <a class="btn btn--download" href="assets/ilustracion-completa.png" download="ilustracion-completa.png" data-file="ilustracion-completa.png" data-download="La ilustración completa">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                Descargar ilustración
+              </a>
+            </div>
+          </article>
+
+          <article class="dl-card reveal" style="--delay:.08s">
+            <button class="dl-card__preview dl-card__preview--transparent dl-card__preview--gato" type="button" data-lightbox="gato" aria-label="Ampliar la ilustración del gato dorado">
+              <img src="assets/gato-dorado.png" alt="" width="2000" height="2000" loading="lazy" decoding="async">
+              <span class="dl-card__zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+            </button>
+            <div class="dl-card__body">
+              <div class="dl-card__top">
+                <span class="chip chip--format">PNG transparente</span>
+                <span class="dl-card__size">1,49 MB</span>
+              </div>
+              <h3>El gato dorado</h3>
+              <p>El gatito de pelaje dorado recortado, listo para stickers, impresiones o lo que se te ocurra.</p>
+              <ul class="dl-card__specs">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 2000 × 2000 px</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Fondo transparente</li>
+              </ul>
+              <a class="btn btn--download" href="assets/gato-dorado.png" download="gato-dorado.png" data-file="gato-dorado.png" data-download="El gato dorado">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                Descargar PNG
+              </a>
+            </div>
+          </article>
+
+          <article class="dl-card reveal" style="--delay:.16s">
+            <button class="dl-card__preview dl-card__preview--transparent dl-card__preview--gata" type="button" data-lightbox="gata" aria-label="Ampliar la ilustración de la gatita blanca">
+              <img src="assets/gatita-blanca.png" alt="" width="2000" height="2000" loading="lazy" decoding="async">
+              <span class="dl-card__zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+            </button>
+            <div class="dl-card__body">
+              <div class="dl-card__top">
+                <span class="chip chip--format">PNG transparente</span>
+                <span class="dl-card__size">1,18 MB</span>
+              </div>
+              <h3>La gatita blanca</h3>
+              <p>La gatita de pelaje blanco recortada, con su mirada tierna y su cola esponjosa, lista para usar donde quieras.</p>
+              <ul class="dl-card__specs">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 2000 × 2000 px</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Fondo transparente</li>
+              </ul>
+              <a class="btn btn--download" href="assets/gatita-blanca.png" download="gatita-blanca.png" data-file="gatita-blanca.png" data-download="La gatita blanca">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                Descargar PNG
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="downloads__all reveal">
+          <button class="btn btn--ghost-light" type="button" id="downloadAll">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            Descargar las 3 imágenes
+          </button>
+          <p>Archivos PNG originales, sin recortes ni pérdida de calidad.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__quote">
+        Hecho con muchísimo <em>cariño</em>
+        <svg class="icon site-footer__heart" aria-hidden="true"><use href="#i-heart"/></svg>
+        para ti.
+      </p>
+      <div class="site-footer__bottom">
+        <span>© <span id="year">2026</span> · Regalo Tota</span>
+        <a class="back-top" href="#inicio">
+          Volver arriba
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== VISOR AMPLIADO ===================== -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle" aria-describedby="lightboxDesc">
+    <div class="lightbox__panel">
+      <button class="lightbox__close" type="button" data-close aria-label="Cerrar vista ampliada">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="lightbox__media" id="lightboxMedia">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+      <div class="lightbox__info">
+        <span class="chip" id="lightboxChip"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+        <ul class="dl-card__specs" id="lightboxSpecs"></ul>
+        <a class="btn btn--download" id="lightboxDownload" href="#" download>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span id="lightboxDownloadLabel">Descargar PNG</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
