@@ -102,31 +102,31 @@
       title: 'La ilustración completa',
       button: 'Descargar ilustración',
       chip: 'PNG · Fondo incluido',
-      desc: 'La escena entera: el gato dorado y la gatita blanca abrazados entre ramas, hojas verdes y estrellas.',
+      desc: 'La escena entera: Sasho, el gato dorado, y Princesa, la gatita blanca, abrazados entre ramas, hojas verdes y estrellas.',
       specs: ['2000 × 2000 px', '4,43 MB', 'Máxima calidad'],
-      alt: 'Ilustración completa de un gato dorado y una gatita blanca entre ramas, hojas y estrellas.',
+      alt: 'Ilustración completa de Sasho, un gato dorado, y Princesa, una gatita blanca, entre ramas, hojas y estrellas.',
       classes: ['lightbox--full']
     },
     gato: {
       src: 'assets/gato-dorado.png',
       file: 'gato-dorado.png',
-      title: 'El gato dorado',
+      title: 'Sasho',
       button: 'Descargar PNG',
       chip: 'PNG transparente',
-      desc: 'El gatito de pelaje dorado recortado con fondo transparente, con todo el detalle original.',
+      desc: 'Sasho, el gatito de pelaje dorado, recortado con fondo transparente y con todo el detalle original.',
       specs: ['2000 × 2000 px', '1,49 MB', 'Fondo transparente'],
-      alt: 'Gato de pelaje dorado y esponjoso, recostado y sonriente, con una gran cola rizada.',
+      alt: 'Sasho, gato de pelaje dorado y esponjoso, recostado y sonriente, con una gran cola rizada.',
       classes: ['lightbox--transparent', 'lightbox--gato']
     },
     gata: {
       src: 'assets/gatita-blanca.png',
       file: 'gatita-blanca.png',
-      title: 'La gatita blanca',
+      title: 'Princesa',
       button: 'Descargar PNG',
       chip: 'PNG transparente',
-      desc: 'La gatita de pelaje blanco recortada con fondo transparente, con todo el detalle original.',
+      desc: 'Princesa, la gatita de pelaje blanco, recortada con fondo transparente y con todo el detalle original.',
       specs: ['2000 × 2000 px', '1,18 MB', 'Fondo transparente'],
-      alt: 'Gatita de pelaje blanco y esponjoso, sentada y sonriente, con una gran cola rizada.',
+      alt: 'Princesa, gatita de pelaje blanco y esponjoso, sentada y sonriente, con una gran cola rizada.',
       classes: ['lightbox--transparent', 'lightbox--gata']
     }
   };
@@ -309,8 +309,8 @@
   const downloadAllBtn = document.getElementById('downloadAll');
   const ALL_FILES = [
     { href: 'assets/ilustracion-completa.png', name: 'ilustracion-completa.png', title: 'La ilustración completa' },
-    { href: 'assets/gato-dorado.png', name: 'gato-dorado.png', title: 'El gato dorado' },
-    { href: 'assets/gatita-blanca.png', name: 'gatita-blanca.png', title: 'La gatita blanca' }
+    { href: 'assets/gato-dorado.png', name: 'gato-dorado.png', title: 'Sasho' },
+    { href: 'assets/gatita-blanca.png', name: 'gatita-blanca.png', title: 'Princesa' }
   ];
 
   if (downloadAllBtn) {
