@@ -128,6 +128,17 @@
       specs: ['2000 × 2000 px', '1,18 MB', 'Fondo transparente'],
       alt: 'Princesa, gatita de pelaje blanco y esponjoso, sentada y sonriente, con una gran cola rizada.',
       classes: ['lightbox--transparent', 'lightbox--gata']
+    },
+    seis: {
+      src: 'assets/seis-gatitos.png',
+      file: 'seis-gatitos.png',
+      title: 'Los seis gatitos',
+      button: 'Descargar PNG',
+      chip: 'PNG · Fondo incluido',
+      desc: '¡OPPS! No llegó a tiempo, pero aquí está: los seis gatitos —uno blanco y cinco dorados— asomados entre ramas, hojas verdes y estrellas.',
+      specs: ['2000 × 2000 px', '4,32 MB', 'Máxima calidad'],
+      alt: 'Ilustración de seis gatitos, uno blanco y cinco dorados, asomados entre ramas, hojas verdes y estrellas.',
+      classes: ['lightbox--full']
     }
   };
 
@@ -234,7 +245,8 @@
   const OFFLINE_SCRIPTS = {
     'ilustracion-completa.png': 'assets/offline/ilustracion-completa.js',
     'gato-dorado.png': 'assets/offline/gato-dorado.js',
-    'gatita-blanca.png': 'assets/offline/gatita-blanca.js'
+    'gatita-blanca.png': 'assets/offline/gatita-blanca.js',
+    'seis-gatitos.png': 'assets/offline/seis-gatitos.js'
   };
   const offlineLoads = new Map();
 
@@ -305,12 +317,13 @@
     });
   });
 
-  /* ---------- Descargar las tres imágenes ---------- */
+  /* ---------- Descargar las cuatro imágenes ---------- */
   const downloadAllBtn = document.getElementById('downloadAll');
   const ALL_FILES = [
     { href: 'assets/ilustracion-completa.png', name: 'ilustracion-completa.png', title: 'La ilustración completa' },
     { href: 'assets/gato-dorado.png', name: 'gato-dorado.png', title: 'Sasho' },
-    { href: 'assets/gatita-blanca.png', name: 'gatita-blanca.png', title: 'Princesa' }
+    { href: 'assets/gatita-blanca.png', name: 'gatita-blanca.png', title: 'Princesa' },
+    { href: 'assets/seis-gatitos.png', name: 'seis-gatitos.png', title: 'Los seis gatitos' }
   ];
 
   if (downloadAllBtn) {
@@ -322,7 +335,7 @@
         return;
       }
 
-      showToast('Descargando las 3 imágenes…');
+      showToast('Descargando las 4 imágenes…');
       ALL_FILES.forEach((file, index) => {
         window.setTimeout(() => {
           const link = document.createElement('a');

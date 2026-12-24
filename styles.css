@@ -798,6 +798,137 @@ ul { padding: 0; list-style: none; }
   color: rgba(58, 46, 36, .78);
 }
 
+/* ---------- Bonus: los seis gatitos ---------- */
+.pets__bonus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  margin: 34px auto 0;
+  padding: 34px 28px 38px;
+  border-radius: 36px;
+  border: 1px solid rgba(58, 46, 36, .08);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  background: linear-gradient(165deg, #fdf4e0 0%, #f8e4bd 56%, #f0d59e 100%);
+  box-shadow: 0 34px 60px -40px rgba(58, 46, 36, .45);
+}
+.pets__bonus::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -150px;
+  right: -130px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .62), transparent 66%);
+  pointer-events: none;
+}
+.pets__bonus::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -170px;
+  left: -140px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(58, 46, 36, .16);
+  pointer-events: none;
+}
+.pets__bonus .pet-card__spark { color: #fff9e8; }
+.pets__bonus-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 560px;
+}
+.pets__bonus-copy h3 {
+  margin: .85rem 0 .55rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.pets__bonus-copy h3 em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--teal);
+}
+.pets__bonus-copy p {
+  max-width: 40ch;
+  margin-bottom: 1.35rem;
+  font-size: .98rem;
+  line-height: 1.7;
+  color: #6d5536;
+}
+.pets__bonus-figure {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 470px);
+  margin: 0;
+}
+.pets__bonus-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--paper-soft);
+  box-shadow: 0 24px 40px -26px rgba(58, 46, 36, .55), 0 0 0 1px rgba(58, 46, 36, .08);
+  isolation: isolate;
+}
+.pets__bonus-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--ease);
+}
+.pets__bonus-art:hover img { transform: scale(1.04); }
+.pets__bonus-art .pet-card__hint { right: 12px; bottom: 12px; }
+.pets__bonus-art:hover .pet-card__hint {
+  background: var(--teal-deep);
+  color: #fff8ea;
+  transform: translateY(-2px);
+}
+.pets__bonus-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: .82rem .4rem .95rem;
+  text-align: center;
+}
+.pets__bonus-caption-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.pets__bonus-caption-title > span { color: var(--gold); font-style: normal; font-size: .8em; }
+.pets__bonus-caption-sub {
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.pets__bonus-btn { position: relative; z-index: 2; margin-top: .3rem; }
+
 /* ---------- Descargas ---------- */
 .downloads {
   position: relative;
@@ -1005,6 +1136,25 @@ ul { padding: 0; list-style: none; }
   white-space: nowrap;
 }
 .dl-card__specs .icon { width: .95rem; height: .95rem; color: var(--leaf-deep); }
+
+.dl-card--bonus {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 24px 14px 14px;
+}
+.dl-card--bonus .dl-card__preview {
+  flex: 0 0 clamp(220px, 28%, 300px);
+  width: auto;
+}
+.dl-card--bonus .dl-card__body { padding: 8px 10px 8px 26px; }
+.dl-card--bonus .dl-card__body > p { max-width: 48ch; }
+.dl-card--bonus .btn--download {
+  width: auto;
+  align-self: flex-start;
+  padding-inline: 1.9rem;
+}
 
 .downloads__all {
   display: flex;
@@ -1311,6 +1461,19 @@ ul { padding: 0; list-style: none; }
   }
   .dl-card__body { padding: 20px 12px 6px; }
   .dl-card__body h3 { font-size: 1.65rem; }
+
+  .dl-card--bonus {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 14px 14px 18px;
+  }
+  .dl-card--bonus .dl-card__preview {
+    flex: none;
+    width: 100%;
+  }
+  .dl-card--bonus .dl-card__body { padding: 20px 12px 6px; }
+  .dl-card--bonus .btn--download { width: 100%; align-self: stretch; }
 }
 
 @media (max-width: 880px) {
@@ -1403,6 +1566,13 @@ ul { padding: 0; list-style: none; }
   .pet-card__spark--a { top: 22px; left: 22px; }
   .pet-card__spark--b { top: 62px; right: 24px; }
   .pet-card__watermark .icon { width: 110px; height: 110px; }
+
+  .pets__bonus { margin-top: 26px; padding: 26px 16px 28px; border-radius: 28px; }
+  .pets__bonus-figure { width: 100%; }
+  .pets__bonus-art { border-radius: 20px; }
+  .pets__bonus-copy h3 { font-size: clamp(1.5rem, 6.6vw, 1.9rem); }
+  .pets__bonus-copy p { font-size: .94rem; }
+  .pets__bonus-btn { width: 100%; max-width: 340px; }
 
   .downloads { padding: 64px 0 56px; border-radius: 34px 34px 0 0; }
   .downloads__star--1 { top: 30px; left: 6%; width: 22px; }
